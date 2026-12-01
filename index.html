@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Юбилей Рашиды — 50 лет</title>
+<meta name="theme-color" content="#fbf6ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Marck+Script&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--cr:#fbf6ec;--iv:#f5edda;--gd:#b8923f;--gl:#e6cd88;--pk:#e8bfbc;--ol:#8a9a6b;--gr:#3f5a3f;--tx:#4a4036}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:Jost,sans-serif;font-weight:300;color:var(--tx);line-height:1.7;font-size:17px;
+background:radial-gradient(ellipse at 20% 0,#fff8ea,transparent 60%),radial-gradient(ellipse at 90% 100%,#f6e4df,transparent 55%),var(--cr);-webkit-text-size-adjust:100%}
+body.lock{overflow:hidden;height:100vh}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400}
+.script{font-family:'Marck Script',cursive}
+.gold{background:linear-gradient(110deg,#a9812f,#f0dc9a 35%,#b8923f 55%,#e9d08a 80%,#a9812f);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.sec{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 26px;overflow:hidden}
+.in-box{position:relative;z-index:2;width:100%;max-width:520px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity 1.6s ease,transform 1.6s ease;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.line{height:1px;width:120px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gd),transparent)}
+.fl{position:absolute;width:150px;height:150px;z-index:1;pointer-events:none;transform-origin:50% 90%;animation:sway 9s ease-in-out infinite alternate}
+.fl.tl{top:-26px;left:-34px}.fl.tr{top:-26px;right:-34px;transform:scaleX(-1);animation-name:sway2}
+.fl.bl{bottom:-26px;left:-34px;transform:scaleY(-1);animation-name:sway3}.fl.br{bottom:-26px;right:-34px;transform:scale(-1);animation-name:sway4}
+@keyframes sway{to{transform:rotate(4deg)}}@keyframes sway2{from{transform:scaleX(-1) rotate(0)}to{transform:scaleX(-1) rotate(4deg)}}
+@keyframes sway3{from{transform:scaleY(-1) rotate(0)}to{transform:scaleY(-1) rotate(4deg)}}@keyframes sway4{from{transform:scale(-1) rotate(0)}to{transform:scale(-1) rotate(4deg)}}
+.frame{position:relative;border:1px solid var(--gl);padding:30px 22px;background:rgba(255,252,244,.72);box-shadow:0 14px 40px rgba(184,146,63,.14);border-radius:4px}
+.frame:before{content:"";position:absolute;inset:6px;border:1px solid rgba(184,146,63,.35);pointer-events:none}
+/* fx */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.pt{position:absolute;top:-8vh;width:12px;height:16px;background:linear-gradient(135deg,#f3d3d0,#e3a9a8);border-radius:70% 0 70% 0;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--x,40px),112vh,0) rotate(360deg)}}
+.gp{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--gl);box-shadow:0 0 8px var(--gl);animation:rise linear infinite}
+@keyframes rise{20%{opacity:.9}to{transform:translateY(-105vh);opacity:0}}
+/* envelope */
+#env{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#fffaf0,var(--cr));transition:opacity 1.8s ease,visibility 1.8s;cursor:pointer;padding:20px;text-align:center;overflow:hidden}
+#env.gone{opacity:0;visibility:hidden}
+.ev{position:relative;width:min(300px,78vw);aspect-ratio:3/2;margin:34px 0 30px;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(120,90,30,.22));perspective:900px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.ev .back,.ev .front{position:absolute;inset:0;background:var(--iv);border:1px solid var(--gl);border-radius:4px}
+.ev .letter{position:absolute;left:8%;right:8%;top:6%;bottom:6%;background:#fffdf7;border:1px solid var(--gl);display:flex;align-items:center;justify-content:center;font-size:34px;transition:transform 1.6s ease .5s;z-index:2}
+.ev .front{z-index:3;background:linear-gradient(135deg,transparent 49.6%,rgba(184,146,63,.5) 50%,transparent 50.4%),linear-gradient(225deg,transparent 49.6%,rgba(184,146,63,.5) 50%,transparent 50.4%),#f8f1e1;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);border:0}
+.ev .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;background:linear-gradient(#f2e8d0,#ebdfc3);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.4s ease,z-index 0s .7s;border-top:1px solid var(--gl)}
+.ev .seal{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;z-index:6;display:flex;align-items:center;justify-content:center;font:600 28px 'Cormorant Garamond',serif;color:#fff8e0;background:radial-gradient(circle at 35% 30%,#f0dc9a,#b8923f 70%);box-shadow:0 0 22px rgba(230,205,136,.9),inset 0 -3px 6px rgba(0,0,0,.18);transition:opacity .6s}
+#env.open .flap{transform:rotateX(180deg);z-index:1}
+#env.open .letter{transform:translateY(-48%)}
+#env.open .seal{opacity:0}
+#env h2{font-size:30px;line-height:1.2}
+#env p{font-size:16px;color:#7a6a55}
+/* cover */
+.ring{position:absolute;left:50%;top:44%;border:1px solid rgba(184,146,63,.4);border-radius:50%;transform:translate(-50%,-50%);animation:spin 60s linear infinite}
+.r1{width:min(340px,86vw);aspect-ratio:1}.r2{width:min(420px,108vw);aspect-ratio:1;animation-duration:90s;animation-direction:reverse;border-style:dashed}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.n50{font:600 clamp(130px,42vw,190px)/1 'Cormorant Garamond',serif;filter:drop-shadow(0 0 18px rgba(230,205,136,.7));animation:shine 7s ease-in-out infinite alternate,pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.cover h1{font-size:30px;margin-top:6px}
+.name{font-size:clamp(54px,17vw,76px);line-height:1.15;color:var(--gr);margin:4px 0}
+.cover .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px}
+.cover .lead{margin-top:16px;font-size:16px;color:#6d5f4d}
+/* text */
+.sec h2{font-size:34px;margin-bottom:6px;color:var(--gr)}
+.inv p{margin:14px 0;font-size:18px}
+.inv .hi{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--gr)}
+.big{font:600 clamp(32px,9.5vw,44px)/1.2 'Cormorant Garamond',serif}
+.ico{width:34px;height:34px;stroke:var(--gd);fill:none;stroke-width:1.4;display:block;margin:0 auto 6px}
+.time{font:400 54px/1 'Cormorant Garamond',serif;margin:6px 0}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.cd div{border:1px solid var(--gl);border-radius:4px;padding:10px 0 6px;background:rgba(255,255,255,.55)}
+.cd b{display:block;font:600 30px/1.1 'Cormorant Garamond',serif;color:var(--gr)}.cd span{font-size:12px;color:#7a6a55}
+#today{font:italic 28px 'Cormorant Garamond',serif;color:var(--gr);display:none;margin-top:20px}
+.soft{background:linear-gradient(rgba(232,191,188,.16),rgba(232,191,188,.16))}
+.btn{display:block;width:100%;min-height:50px;margin:10px 0;padding:12px 18px;border-radius:30px;border:1px solid var(--gd);background:linear-gradient(#fffaf0,#f3e7c9);color:var(--gr);font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 16px rgba(184,146,63,.18);-webkit-tap-highlight-color:transparent}
+.btn.dk{background:linear-gradient(#4f6b4c,#3f5a3f);color:#fff8e6;border-color:#3f5a3f}
+.btn:active{transform:scale(.98)}
+.addr{font-size:19px;margin:8px 0 14px}
+/* stars */
+#stars{position:relative;width:min(320px,86vw);aspect-ratio:200/150;margin:8px auto 0}
+.star{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:0;background:none;cursor:pointer;color:var(--gd);font-size:24px;line-height:26px;text-shadow:0 0 8px rgba(230,205,136,.9);animation:tw 3.6s ease-in-out infinite,bob 7s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes tw{50%{opacity:.45;transform:scale(.8)}}@keyframes bob{50%{margin-top:-17px}}
+.star.on{color:#d3a63a;opacity:1}
+#wish{min-height:92px;margin-top:20px;display:flex;align-items:center;justify-content:center}
+#wish div{font:italic 30px 'Cormorant Garamond',serif;color:var(--gr);background:#fffdf7;border:1px solid var(--gl);border-radius:4px;padding:12px 26px;box-shadow:0 10px 26px rgba(184,146,63,.2);animation:pop .9s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.hint{font-size:14px;color:#8a7a62;margin-top:8px}
+/* ctrl */
+#ctrl{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;justify-content:center;padding:0 10px;opacity:0;pointer-events:none;transition:opacity 1.5s}
+#ctrl.show{opacity:1;pointer-events:auto}
+#ctrl button{min-height:44px;padding:8px 14px;border-radius:24px;border:1px solid var(--gd);background:rgba(255,250,238,.94);color:var(--gr);font:500 14px Jost,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer}
+#toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-90px);z-index:60;background:var(--gr);color:#fff8e6;padding:12px 24px;border-radius:30px;transition:transform .6s;font-size:16px}
+#toast.on{transform:translate(-50%,0)}
+.fin{padding-bottom:110px}
+.fin .sign{font-size:38px;color:var(--gr);margin-top:16px}
+@media(min-width:700px){body{font-size:19px}.fl{width:220px;height:220px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}#fx{display:none}}
+</style>
+</head>
+<body class="lock">
+
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<div id="fx" aria-hidden="true"></div>
+
+<div id="env" role="button" tabindex="0" aria-label="Открыть приглашение">
+  <h2 class="gold">У вас особенное приглашение</h2>
+  <p>Для дорогих сердцу людей</p>
+  <div class="ev"><div class="back"></div><div class="letter gold script">Рашида</div><div class="front"></div><div class="flap"></div><div class="seal">Р</div></div>
+  <p style="font-size:14px">Нажмите на конверт — или он откроется сам</p>
+</div>
+
+<main>
+<section class="sec cover" id="s1">
+  <svg class="fl tl"><use href="#cl"/></svg><svg class="fl tr"><use href="#cl"/></svg>
+  <div class="ring r1"></div><div class="ring r2"></div>
+  <div class="in-box">
+    <h1 class="gold rv">С юбилеем!</h1>
+    <div class="n50 gold rv" style="--d:.6s">50</div>
+    <div class="name script rv" style="--d:1.4s">Рашида</div>
+    <div class="sub rv" style="--d:2.2s">50 лет прекрасной жизни</div>
+    <p class="lead rv" style="--d:3s">Приглашаем вас разделить с нами радость особенного дня</p>
+  </div>
+  <svg class="fl bl"><use href="#cl"/></svg><svg class="fl br"><use href="#cl"/></svg>
+</section>
+
+<section class="sec inv soft" id="s2">
+  <svg class="fl tr"><use href="#cl"/></svg><svg class="fl bl"><use href="#cl"/></svg>
+  <div class="in-box frame">
+    <p class="hi rv">Дорогие наши родные, друзья и близкие!</p>
+    <div class="line"></div>
+    <p class="rv" style="--d:1.5s">В жизни есть особенные моменты, которые хочется разделить с самыми дорогими людьми.</p>
+    <p class="rv" style="--d:3.2s">С огромной радостью приглашаем вас на празднование 50-летнего юбилея Рашиды.</p>
+    <p class="rv" style="--d:5s">Пусть этот вечер будет наполнен тёплыми встречами, искренними улыбками, красивыми воспоминаниями и радостью общения.</p>
+    <p class="rv" style="--d:7s">Будем счастливы видеть вас среди гостей и разделить с вами этот прекрасный праздник!</p>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <svg class="fl tl"><use href="#cl"/></svg><svg class="fl br"><use href="#cl"/></svg>
+  <div class="in-box frame">
+    <svg class="ico rv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <div class="big gold rv" style="--d:.4s">Двадцатого декабря<br>2026 года</div>
+    <div class="line"></div>
+    <svg class="ico rv" viewBox="0 0 24 24" style="--d:.8s"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <div class="time gold rv" style="--d:1s">16:00</div>
+    <div class="cd rv" id="cd" style="--d:1.4s"><div><b id="d">0</b><span>дней</span></div><div><b id="h">0</b><span>часов</span></div><div><b id="m">0</b><span>минут</span></div><div><b id="s">0</b><span>секунд</span></div></div>
+    <div id="today">Сегодня наш особенный день!</div>
+  </div>
+</section>
+
+<section class="sec soft" id="s4">
+  <svg class="fl tr"><use href="#cl"/></svg><svg class="fl bl"><use href="#cl"/></svg>
+  <div class="in-box frame">
+    <h2 class="script rv" style="font-size:38px">Дорогие гости!</h2>
+    <div class="line"></div>
+    <p class="rv" style="--d:1s;font-size:18px">Просим вас не опаздывать и прибыть вовремя к началу торжества.</p>
+    <p class="rv" style="--d:2.5s;font-size:18px;margin-top:12px">Будем рады видеть вас!</p>
+  </div>
+</section>
+
+<section class="sec" id="s5">
+  <svg class="fl tl"><use href="#cl"/></svg><svg class="fl br"><use href="#cl"/></svg>
+  <div class="in-box frame rv">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <h2 class="gold" style="font-size:36px">Ресторан «Алтын Аяк»</h2>
+    <div class="line"></div>
+    <p class="addr">Кыргызстан, г. Кант,<br>ул. Ленина, 117</p>
+    <a class="btn dk" id="gm" target="_blank" rel="noopener">Открыть в Google Maps</a>
+    <a class="btn" id="dg" target="_blank" rel="noopener">Открыть в 2GIS</a>
+    <button class="btn" id="cp" type="button">Скопировать адрес</button>
+    <a class="btn" id="cal" target="_blank" rel="noopener">Добавить в календарь</a>
+  </div>
+</section>
+
+<section class="sec soft" id="s6">
+  <svg class="fl tl"><use href="#cl"/></svg><svg class="fl tr"><use href="#cl"/></svg>
+  <div class="in-box">
+    <h2 class="gold rv">50 пожеланий</h2>
+    <p class="hint rv">Коснитесь любой звезды</p>
+    <div id="stars"></div>
+    <div id="wish" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec fin" id="s7">
+  <svg class="fl tl"><use href="#cl"/></svg><svg class="fl tr"><use href="#cl"/></svg><svg class="fl bl"><use href="#cl"/></svg><svg class="fl br"><use href="#cl"/></svg>
+  <div class="in-box frame">
+    <p class="rv" style="font:600 25px/1.3 'Cormorant Garamond',serif;color:var(--gr)">Спасибо, что разделяете с нами этот особенный день!</p>
+    <div class="line"></div>
+    <p class="rv" style="--d:1.5s;margin:12px 0">Пусть каждый момент будет наполнен любовью, теплом, искренними улыбками и счастьем.</p>
+    <p class="rv" style="--d:3s">С нетерпением ждём встречи с вами!</p>
+    <div class="sign script gold rv" style="--d:4.5s">С любовью и теплом ❤️</div>
+  </div>
+</section>
+</main>
+
+<div id="ctrl"><button id="mu" type="button">Включить музыку ♫</button><button id="au" type="button">Остановить автопросмотр</button></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- цветы (SVG-символы) ---------- */
+(function(){
+  var p="",i;
+  for(i=0;i<8;i++)p+='<ellipse cx="0" cy="-15" rx="12" ry="19" fill="#eab5b4" opacity=".9" transform="rotate('+i*45+')"/>';
+  for(i=0;i<6;i++)p+='<ellipse cx="0" cy="-9" rx="8" ry="12" fill="#f6d3d0" transform="rotate('+(i*60+20)+')"/>';
+  p+='<circle r="5" fill="#d9b25a"/>';
+  var r="";
+  for(i=0;i<5;i++)r+='<ellipse cx="0" cy="-8" rx="8" ry="11" fill="#fbf1de" stroke="#e6d3ad" stroke-width=".6" transform="rotate('+i*72+')"/>';
+  r+='<circle r="5" fill="#f0dfb8" stroke="#d9b25a" stroke-width=".6"/>';
+  var lf='<g fill="#8a9a6b"><ellipse cx="38" cy="14" rx="26" ry="8" transform="rotate(28 38 14)"/><ellipse cx="20" cy="48" rx="24" ry="7" fill="#6d8259" transform="rotate(62 20 48)"/><ellipse cx="62" cy="40" rx="22" ry="6" fill="#3f5a3f" opacity=".85" transform="rotate(15 62 40)"/></g>'+
+   '<g stroke="#b8923f" fill="none" stroke-width="1.2"><path d="M4 100c40-10 70-50 100-90"/></g><g fill="#e6cd88"><circle cx="84" cy="30" r="2.5"/><circle cx="96" cy="18" r="2"/><circle cx="70" cy="46" r="2"/></g>';
+  $("defs").innerHTML='<symbol id="cl" viewBox="0 0 150 150">'+lf+'<g transform="translate(40 40) scale(1.25)">'+p+'</g><g transform="translate(88 62) scale(.9)">'+r+'</g><g transform="translate(24 90) scale(.6)">'+r+'</g></symbol>';
+})();
+
+/* ---------- лепестки и золотые частицы ---------- */
+(function(){
+  var fx=$("fx"),i,e;
+  for(i=0;i<10;i++){e=document.createElement("i");e.className="pt";e.style.left=Math.random()*100+"%";e.style.setProperty("--x",(Math.random()*120-40)+"px");e.style.animationDuration=(16+Math.random()*14)+"s";e.style.animationDelay=(-Math.random()*25)+"s";e.style.opacity=.5+Math.random()*.4;fx.appendChild(e)}
+  for(i=0;i<16;i++){e=document.createElement("i");e.className="gp";e.style.left=Math.random()*100+"%";e.style.animationDuration=(12+Math.random()*12)+"s";e.style.animationDelay=(-Math.random()*20)+"s";fx.appendChild(e)}
+})();
+
+/* ---------- появление блоков ---------- */
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.25});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+
+/* ---------- ссылки ---------- */
+var ADDR="Кыргызстан, г. Кант, ул. Ленина, 117";
+var QUERY="ресторан Алтын Аяк, Кант, улица Ленина, 117";
+$("gm").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(QUERY);
+$("dg").href="https://2gis.kg/search/"+encodeURIComponent("Алтын Аяк Кант Ленина 117");
+$("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE"+
+ "&text="+encodeURIComponent("Юбилей Рашиды — 50 лет")+
+ "&dates=20261220T160000/20261220T210000&ctz=Asia/Bishkek"+
+ "&details="+encodeURIComponent("Приглашение на 50-летний юбилей Рашиды.")+
+ "&location="+encodeURIComponent("Ресторан «Алтын Аяк», Кант, ул. Ленина, 117");
+
+var tt;function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},2400)}
+$("cp").addEventListener("click",function(){
+  stopAuto();
+  function ok(){toast("Адрес скопирован ♡")}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ADDR).then(ok,fb)}else fb();
+  function fb(){var t=document.createElement("textarea");t.value=ADDR;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){toast(ADDR)}document.body.removeChild(t)}
+});
+["gm","dg","cal"].forEach(function(i){$(i).addEventListener("click",stopAuto)});
+
+/* ---------- таймер (UTC+6) ---------- */
+var TARGET=new Date("2026-12-20T16:00:00+06:00").getTime();
+function tick(){
+  var d=TARGET-Date.now();
+  if(d<=0){$("cd").style.display="none";$("today").style.display="block";return}
+  var s=Math.floor(d/1000);
+  $("d").textContent=Math.floor(s/86400);$("h").textContent=Math.floor(s%86400/3600);
+  $("m").textContent=Math.floor(s%3600/60);$("s").textContent=s%60;
+}
+tick();setInterval(tick,1000);
+
+/* ---------- 50 звёзд в форме «50» ---------- */
+var W=["Счастья!","Здоровья!","Любви!","Радости!","Душевного тепла!","Улыбок!","Благополучия!","Мира!","Семейного счастья!","Исполнения мечты!","Долголетия!","Удачи!","Красивых моментов!","Гармонии!","Успеха!","Вдохновения!","Добра!","Уюта!","Путешествий!","Незабываемых встреч!","Бодрости духа!","Тёплых объятий!","Верных друзей!","Ясного неба!","Лёгкости на сердце!","Крепкого здоровья!","Светлых дней!","Звонкого смеха!","Мудрости!","Красоты!","Нежности!","Внимания близких!","Сбывшихся надежд!","Тихих радостей!","Достатка в доме!","Сияющих глаз!","Весеннего настроения!","Новых открытий!","Тепла родного дома!","Гордости за близких!","Вечной молодости души!","Спокойствия!","Щедрой судьбы!","Прекрасных вечеров!","Любимых людей рядом!","Волшебных мгновений!","Цветущей жизни!","Покоя и света!","Праздника каждый день!","Доброго утра каждый день!"];
+(function(){
+  var pts=[],i,k;
+  // «5»: ломаная, равномерная выборка по длине
+  var P=[[78,12],[28,12],[22,66],[40,58],[62,58],[78,76],[80,102],[64,124],[42,130],[18,118]];
+  var seg=[],L=0;for(i=1;i<P.length;i++){var l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(l);L+=l}
+  for(k=0;k<25;k++){var t=L*k/24,a=0;for(i=0;i<seg.length-1&&t>a+seg[i];i++)a+=seg[i];
+    var f=Math.min(1,(t-a)/seg[i]);pts.push([P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f])}
+  // «0»: эллипс
+  for(k=0;k<25;k++){var an=k/25*Math.PI*2-Math.PI/2;pts.push([150+34*Math.cos(an),70+60*Math.sin(an)])}
+  var box=$("stars");
+  pts.forEach(function(p,n){
+    var b=document.createElement("button");b.type="button";b.className="star";b.textContent="★";
+    b.setAttribute("aria-label","Пожелание "+(n+1));
+    b.style.left=(p[0]/200*100)+"%";b.style.top=(p[1]/150*100)+"%";
+    b.style.animationDelay=(-Math.random()*4)+"s,"+(-Math.random()*7)+"s";
+    b.addEventListener("click",function(){stopAuto();b.classList.add("on");
+      var w=$("wish");w.innerHTML="";var d=document.createElement("div");d.textContent=W[n];w.appendChild(d)});
+    box.appendChild(b);
+  });
+})();
+
+/* ---------- музыка (Web Audio, оригинальная мелодия) ---------- */
+var ctx=null,master=null,mt=null,playing=false,wantMusic=true,step=0;
+var CH=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,261.63,349.23,440],[196,293.66,392,493.88]];
+var PAT=[0,1,2,3,2,1,2,1];
+function note(f,t,dur,v){
+  [[1,"sine",v],[2,"triangle",v*.18]].forEach(function(o){
+    var os=ctx.createOscillator(),g=ctx.createGain();os.type=o[1];os.frequency.value=f*o[0];
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o[2],t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    os.connect(g);g.connect(master);os.start(t);os.stop(t+dur+.05)});
+}
+function beat(){
+  var c=CH[Math.floor(step/8)%4],t=ctx.currentTime+.05;
+  note(c[PAT[step%8]],t,2.2,.16);
+  if(step%8===0){note(c[0]/2,t,4,.12);note(c[1],t,4,.05)}
+  step++;
+}
+function musicOn(){
+  try{
+    if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination)}
+    ctx.resume();clearInterval(mt);
+    master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(.7,ctx.currentTime+3);
+    beat();mt=setInterval(beat,1000);playing=true;$("mu").textContent="Выключить музыку";
+  }catch(e){playing=false}
+}
+function musicOff(){
+  if(!ctx)return;playing=false;$("mu").textContent="Включить музыку ♫";
+  master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+1.8);
+  setTimeout(function(){if(!playing){clearInterval(mt)}},2000);
+}
+$("mu").addEventListener("click",function(e){e.stopPropagation();if(playing){wantMusic=false;musicOff()}else{wantMusic=true;musicOn()}});
+// если браузер заблокировал звук — запускаем при первом касании
+function firstTouch(){
+  if(wantMusic&&opened&&!playing)musicOn();
+  if(playing||!wantMusic){["pointerdown","touchend"].forEach(function(n){document.removeEventListener(n,firstTouch)})}
+}
+["pointerdown","touchend"].forEach(function(n){document.addEventListener(n,firstTouch,{passive:true})});
+
+/* ---------- автопросмотр ---------- */
+var secs=[].slice.call(document.querySelectorAll(".sec"));
+var DW=[7000,12000,8500,6000,9000,12000,0];
+var auto=false,raf=0,tm=0,cur=0;
+function targetY(s){var y=s.offsetTop+s.offsetHeight/2-innerHeight/2;return Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight))}
+function glide(to,dur,cb){
+  var from=window.pageYOffset,t0=performance.now();
+  (function st(n){
+    if(!auto)return;
+    var p=Math.min(1,(n-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    window.scrollTo(0,from+(to-from)*e);
+    if(p<1)raf=requestAnimationFrame(st);else cb();
+  })(t0);
+}
+function run(i){
+  if(!auto)return;
+  if(i>=secs.length){stopAuto(true);return}
+  cur=i;
+  glide(targetY(secs[i]),i===0?900:3200,function(){
+    if(i===secs.length-1){stopAuto(true);return}
+    tm=setTimeout(function(){run(i+1)},DW[i]);
+  });
+}
+function startAuto(){
+  if(reduce)return;
+  auto=true;$("au").textContent="Остановить автопросмотр";
+  var i=cur;if(i>=secs.length-1&&window.pageYOffset>0&&Math.abs(window.pageYOffset-targetY(secs[secs.length-1]))<8)i=0;
+  run(i);
+}
+function stopAuto(done){
+  if(!auto&&!done){return}
+  auto=false;cancelAnimationFrame(raf);clearTimeout(tm);
+  $("au").textContent="Продолжить автопросмотр";
+}
+$("au").addEventListener("click",function(e){e.stopPropagation();if(auto)stopAuto();else startAuto()});
+// ручная прокрутка останавливает автопросмотр
+["wheel","touchmove","keydown"].forEach(function(n){window.addEventListener(n,function(){if(auto)stopAuto()},{passive:true})});
+
+/* ---------- конверт ---------- */
+var opened=false;
+function openEnv(){
+  if(opened)return;opened=true;
+  var env=$("env");env.classList.add("open");
+  if(wantMusic)musicOn();
+  setTimeout(function(){
+    env.classList.add("gone");document.body.classList.remove("lock");window.scrollTo(0,0);
+    $("ctrl").classList.add("show");
+    setTimeout(function(){env.style.display="none";startAuto()},1900);
+  },2100);
+}
+$("env").addEventListener("click",openEnv);
+$("env").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv()}});
+setTimeout(openEnv,4000);
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+})();
+</script>
+</body>
+</html>
